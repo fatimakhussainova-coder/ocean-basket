@@ -17,6 +17,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:cen
 .nl a{color:var(--muted);text-decoration:none;font-size:9px;font-weight:700;text-transform:uppercase;padding:5px 7px;white-space:nowrap;}
 .nl a:hover{color:var(--y);}
 .ncta{background:var(--y)!important;color:var(--navy)!important;border-radius:3px;}
+.lang-btn{background:var(--y);color:var(--navy);border:none;padding:5px 10px;border-radius:3px;font-size:9px;font-weight:800;cursor:pointer;font-family:inherit;text-transform:uppercase;margin-left:10px;}
 section{position:relative;z-index:1;}
 .sec{padding:52px 16px;}
 .sey{font-size:9px;font-weight:800;letter-spacing:3px;color:var(--y);text-transform:uppercase;margin-bottom:9px;}
@@ -271,6 +272,7 @@ footer{background:#080f1c;border-top:4px solid var(--y);padding:28px 16px;positi
 </style>
 </head>
 <body>
+<div class="lang-ru">
 <nav>
   <div class="logo">Ocean <b>Basket</b><span class="kzp">🇰🇿 КЗ</span></div>
   <div class="nl">
@@ -282,6 +284,7 @@ footer{background:#080f1c;border-top:4px solid var(--y);padding:28px 16px;positi
     <a href="#activities">Активности</a>
     <a href="#vacancies" class="ncta">Работа</a>
   </div>
+  <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">EN</button>
 </nav>
 
 <section id="hero">
@@ -648,5 +651,81 @@ function dlJD(id){const j=[...jdBase,...jdCustom].find(x=>x.id===id);if(!j)retur
 function printJD(id){const j=[...jdBase,...jdCustom].find(x=>x.id===id);if(!j)return;const w=window.open('','_blank');w.document.write(`<html><head><title>ДИ — ${j.t}</title><style>body{font-family:Arial,sans-serif;max-width:680px;margin:36px auto;color:#111;line-height:1.6}h1{font-size:18px;border-bottom:3px solid #F5C518;padding-bottom:7px}h2{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#888;margin-top:20px;margin-bottom:6px}ul{padding-left:18px}li{margin-bottom:4px}.meta{font-size:11px;color:#888;margin-bottom:16px}</style></head><body><h1>${j.t}</h1><div class="meta">${j.dept} · ${j.v} · ${j.upd}</div><h2>Описание роли</h2><p>${j.desc}</p><h2>Обязанности</h2><ul>${j.duties.map(d=>`<li>${d}</li>`).join('')}</ul><h2>Требования</h2><ul>${j.reqs.map(r=>`<li>${r}</li>`).join('')}</ul><h2>KPI</h2><ul>${j.kpis.map(k=>`<li>${k}</li>`).join('')}</ul></body></html>`);w.document.close();w.print();}
 function saveJD(){const t=document.getElementById('jd-t').value.trim(),d=document.getElementById('jd-d').value,desc=document.getElementById('jd-desc').value.trim();const duties=document.getElementById('jd-duties').value.split('\n').filter(s=>s.trim());const reqs=document.getElementById('jd-reqs').value.split('\n').filter(s=>s.trim());if(!t||!desc){alert('Заполните название и описание роли');return;}const now=new Date(),upd=`${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;jdCustom.push({id:1000+jdCustom.length,dept:d,t,v:'v1.0',upd,desc,duties:duties.length?duties:['Уточняется'],reqs:reqs.length?reqs:['Уточняется'],komps:['Уточняется'],kpis:['Уточняется']});cOv('addJDOv');['jd-t','jd-desc','jd-duties','jd-reqs'].forEach(id=>document.getElementById(id).value='');renderJD();}
 renderJD();
+function toggleLanguage() {
+  const ru = document.querySelector('.lang-ru');
+  const en = document.querySelector('.lang-en');
+  const btn = document.getElementById('langToggle');
+  if (ru.style.display === 'none') {
+    ru.style.display = '';
+    en.style.display = 'none';
+    btn.textContent = 'EN';
+    document.documentElement.lang = 'ru';
+  } else {
+    ru.style.display = 'none';
+    en.style.display = '';
+    btn.textContent = 'RU';
+    document.documentElement.lang = 'en';
+  }
+}
 </script>
+</div>
+<div class="lang-en" style="display:none;">
+<nav>
+  <div class="logo">Ocean <b>Basket</b><span class="kzp">🇰🇿 KZ</span></div>
+  <div class="nl">
+    <a href="#vacancies">Vacancies</a>
+    <a href="#surveys">Surveys</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#people">Team</a>
+    <a href="#jobdesc">Instructions</a>
+    <a href="#activities">Activities</a>
+    <a href="#vacancies" class="ncta">Work</a>
+  </div>
+  <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">RU</button>
+</nav>
+
+<section id="hero">
+  <div class="hgrid"></div>
+  <div class="hi">
+    <div class="htag">Epic Seafood Since 1995 · HR Portal Kazakhstan</div>
+    <div class="htitle">Join the<br>team<br><span class="yy">Ocean Basket</span></div>
+    <div class="hsoul">We Serve The World Seafood With Soul</div>
+    <p class="hdesc">7 restaurants in Almaty and Astana. A team where generosity is not a word, but a way of life. Host like family.</p>
+    <div class="hbtns"><a href="#vacancies" class="bty">View vacancies</a><a href="#activities" class="bto">Life in the team</a></div>
+    <div class="stg">
+      <div class="stb"><div class="stn">7</div><div class="stl">Restaurants in KZ</div></div>
+      <div class="stb"><div class="stn">400+</div><div class="stl">Team members</div></div>
+      <div class="stb"><div class="stn">84%</div><div class="stl">Team eNPS</div></div>
+      <div class="stb"><div class="stn">12</div><div class="stl">Open roles</div></div>
+    </div>
+  </div>
+  <div class="hstr"></div>
+</section>
+
+<section id="vacancies" class="bgp">
+<div class="sec">
+  <div class="sey">Career in Kazakhstan</div>
+  <div class="sh">OPEN <span class="yy">VACANCIES</span></div>
+  <div class="yr"></div>
+  <p class="ssub">Not just a job — an opportunity to become part of a team where generosity and warmth are everyday reality.</p>
+  <div class="fw">
+    <div class="fr"><span class="flbl">Department:</span>
+      <button class="fb on" onclick="fCat('all',this)">All</button>
+      <button class="fb" onclick="fCat('hr',this)">HR</button>
+      <button class="fb" onclick="fCat('kitchen',this)">Kitchen</button>
+      <button class="fb" onclick="fCat('service',this)">Service</button>
+      <button class="fb" onclick="fCat('mgmt',this)">Management</button>
+    </div>
+    <div class="fr"><span class="flbl">City:</span>
+      <button class="fb on" onclick="fCity('all',this)">All</button>
+      <button class="fb" onclick="fCity('Almaty',this)">Almaty</button>
+      <button class="fb" onclick="fCity('Astana',this)">Astana</button>
+    </div>
+  </div>
+  <div class="vg" id="vacGrid">
+    <div class="vc" data-cat="hr" data-city="Almaty"><div class="vcdept">HR Analytics</div><div class="vctitle">HR Analyst</div><div class="vcdesc">Collection and analysis of HR metrics across the KZ network, dashboards, churn forecasting, data-driven recommendations.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Almaty</span><span class="tg tgr">🔥 Hot</span></div><div class="vcft"><span class="vcsal">from 800 000 ₸</span><button class="vcbtn" onclick="openApply('HR Analyst','Almaty')">Apply</button></div></div>
+    <!-- Add more translated vacancies -->
+  </div>
+</div></section>
+</div>
 </body></html>
