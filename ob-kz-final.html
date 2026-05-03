@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocean Basket KZ — HR Portal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:system-ui,-apple-system,sans-serif;background:#080f1c;color:#fff;overflow-x:hidden;}
+:root{--y:#F5C518;--navy:#0d2340;--card:#111f30;--panel:#0f1e30;--muted:#6b8fae;--bdr:rgba(245,197,24,.15);}
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:52px;background:rgba(8,15,28,.97);border-bottom:2px solid var(--y);}
+.logo{font-size:17px;font-weight:800;font-style:italic;color:#fff;display:flex;align-items:center;gap:8px;}
+.logo b{color:var(--y);}
+.kzp{background:var(--y);color:var(--navy);font-size:8px;font-weight:900;letter-spacing:1px;padding:2px 6px;border-radius:100px;text-transform:uppercase;}
+.nl{display:flex;gap:1px;align-items:center;flex-wrap:wrap;}
+.nl a{color:var(--muted);text-decoration:none;font-size:9px;font-weight:700;text-transform:uppercase;padding:5px 7px;white-space:nowrap;}
+.nl a:hover{color:var(--y);}
+.ncta{background:var(--y)!important;color:var(--navy)!important;border-radius:3px;}
+section{position:relative;z-index:1;}
+.sec{padding:52px 16px;}
+.sey{font-size:9px;font-weight:800;letter-spacing:3px;color:var(--y);text-transform:uppercase;margin-bottom:9px;}
+.sh{font-size:clamp(22px,7vw,38px);font-weight:900;letter-spacing:-1px;text-transform:uppercase;line-height:1.05;margin-bottom:11px;}
+.sh .yy{color:var(--y);}
+.ssub{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:28px;}
+.yr{width:38px;height:3px;background:var(--y);border-radius:2px;margin-bottom:22px;}
+.yd{height:2px;background:linear-gradient(90deg,var(--y),transparent);}
+.bgp{background:var(--panel);}
+.bgn{background:var(--navy);}
+.fb{padding:5px 10px;border:2px solid var(--bdr);background:transparent;color:var(--muted);font-size:9px;font-weight:700;border-radius:3px;cursor:pointer;font-family:inherit;text-transform:uppercase;transition:all .2s;}
+.fb:hover,.fb.on{background:var(--y);border-color:var(--y);color:var(--navy);}
+.addbtn{background:transparent;border:2px solid var(--y);color:var(--y);padding:7px 13px;border-radius:3px;font-size:10px;font-weight:800;cursor:pointer;font-family:inherit;text-transform:uppercase;}
+.addbtn:hover{background:var(--y);color:var(--navy);}
+</style><style>
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-top:52px;background:linear-gradient(135deg,#080f1c 0%,#0d1f35 60%,#081525 100%);position:relative;overflow:hidden;}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,197,24,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(245,197,24,.02) 1px,transparent 1px);background-size:40px 40px;}
+.hi{position:relative;z-index:2;padding:48px 16px 40px;width:100%;}
+.htag{font-size:9px;font-weight:800;letter-spacing:3px;color:var(--y);text-transform:uppercase;margin-bottom:12px;}
+.htitle{font-size:clamp(34px,9vw,64px);font-weight:900;line-height:.95;letter-spacing:-2px;text-transform:uppercase;margin-bottom:9px;}
+.htitle .yy{color:var(--y);}
+.hsoul{font-size:14px;font-style:italic;color:rgba(255,255,255,.42);margin-bottom:20px;}
+.hdesc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:24px;}
+.hbtns{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:32px;}
+.bty{background:var(--y);color:var(--navy);padding:11px 22px;border-radius:4px;text-decoration:none;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.bto{background:transparent;color:#fff;padding:11px 22px;border-radius:4px;text-decoration:none;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;border:2px solid rgba(255,255,255,.18);}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;}
+.stb{background:var(--card);padding:16px 14px;border-top:3px solid transparent;}
+.stb:first-child{border-top-color:var(--y);}
+.stn{font-size:28px;font-weight:900;color:var(--y);line-height:1;margin-bottom:4px;}
+.stl{font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;}
+.vrow{display:flex;gap:3px;}
+.vv{flex:1;background:var(--card);padding:8px 4px;text-align:center;}
+.ve{font-size:14px;margin-bottom:2px;}
+.vn{font-size:7px;font-weight:800;color:var(--y);text-transform:uppercase;}
+.hstr{position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--y);}
+.mq{background:var(--y);overflow:hidden;padding:9px 0;}
+.mqt{display:flex;gap:36px;width:max-content;animation:mq 16s linear infinite;}
+.mqi{font-size:10px;font-weight:800;color:var(--navy);text-transform:uppercase;white-space:nowrap;}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style><style>
+.fw{display:flex;flex-direction:column;gap:7px;margin-bottom:20px;}
+.fr{display:flex;gap:5px;flex-wrap:wrap;}
+.flbl{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--muted);text-transform:uppercase;width:100%;margin-bottom:1px;}
+.vg{display:flex;flex-direction:column;gap:3px;}
+.vc{background:var(--card);padding:18px;border-left:3px solid transparent;transition:all .2s;}
+.vc:hover{border-left-color:var(--y);}
+.vcdept{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--y);text-transform:uppercase;margin-bottom:5px;}
+.vctitle{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:-.3px;margin-bottom:6px;line-height:1.2;}
+.vcdesc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:11px;}
+.vctags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;}
+.tg{padding:3px 7px;border-radius:2px;font-size:8px;font-weight:700;text-transform:uppercase;}
+.tgy{background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.2);color:var(--y);}
+.tgc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--muted);}
+.tgr{background:rgba(208,55,46,.15);border:1px solid rgba(208,55,46,.3);color:#ff6b5b;}
+.vcft{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.vcsal{font-size:13px;font-weight:900;color:var(--y);}
+.vcbtn{background:var(--y);border:none;color:var(--navy);padding:7px 13px;border-radius:3px;font-size:9px;font-weight:800;cursor:pointer;font-family:inherit;text-transform:uppercase;}
+.sg{display:flex;flex-direction:column;gap:3px;}
+.sc{background:var(--card);padding:18px;border-left:3px solid transparent;transition:all .2s;}
+.sc.feat{border-left-color:var(--y);background:rgba(245,197,24,.07);}
+.sc:hover{border-left-color:var(--y);}
+.sc-ico{font-size:20px;margin-bottom:9px;}
+.sc-name{font-size:13px;font-weight:900;text-transform:uppercase;margin-bottom:5px;}
+.sc-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:11px;}
+.sc-ft{display:flex;align-items:center;justify-content:space-between;}
+.sc-time{font-size:10px;color:var(--muted);}
+.sc-btn{background:var(--y);color:var(--navy);border:none;padding:7px 12px;border-radius:3px;font-size:9px;font-weight:800;cursor:pointer;font-family:inherit;text-transform:uppercase;}
+</style><style>
+.mr{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;}
+.met{background:var(--card);padding:18px 14px;text-align:center;}
+.meti{font-size:19px;margin-bottom:7px;}
+.metv{font-size:24px;font-weight:900;color:var(--y);line-height:1;margin-bottom:4px;}
+.metl{font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;}
+.flist{display:flex;flex-direction:column;gap:3px;margin-top:3px;margin-bottom:24px;}
+.frow2{display:flex;gap:9px;padding:13px;background:var(--card);}
+.fi{width:30px;height:30px;background:rgba(245,197,24,.1);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.ft h4{font-size:10px;font-weight:800;text-transform:uppercase;margin-bottom:3px;}
+.ft p{font-size:11px;color:var(--muted);line-height:1.5;}
+.bbox{background:rgba(245,197,24,.06);border:2px solid rgba(245,197,24,.2);border-radius:5px;padding:18px;}
+.bbox h3{font-size:13px;font-weight:900;text-transform:uppercase;margin-bottom:7px;}
+.bbox p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:7px;}
+.bbox small{font-size:9px;color:rgba(245,197,24,.4);font-style:italic;display:block;margin-bottom:10px;}
+.breq{background:var(--y);border:none;color:var(--navy);padding:9px 18px;border-radius:3px;font-size:10px;font-weight:800;cursor:pointer;font-family:inherit;text-transform:uppercase;}
+.pnote{background:rgba(245,197,24,.05);border:1px solid rgba(245,197,24,.14);border-radius:4px;padding:11px 13px;font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6;}
+.pnote b{color:var(--y);}
+.pnote a{color:var(--y);cursor:pointer;text-decoration:underline;}
+.pstats{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:13px;}
+.ps{background:var(--card);padding:13px;text-align:center;}
+.psn{font-size:20px;font-weight:900;color:var(--y);margin-bottom:3px;}
+.psl{font-size:8px;color:var(--muted);font-weight:700;text-transform:uppercase;}
+.ptb{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:13px;align-items:center;}
+.psrch{background:var(--card);border:2px solid var(--bdr);border-radius:4px;padding:7px 10px;color:#fff;font-size:12px;font-family:inherit;outline:none;flex:1;min-width:150px;}
+.psrch::placeholder{color:var(--muted);}
+.psrch:focus{border-color:var(--y);}
+.emp-list{display:flex;flex-direction:column;gap:3px;}
+.ecard{background:var(--card);padding:14px;border-left:3px solid transparent;cursor:pointer;transition:all .2s;}
+.ecard:hover{border-left-color:var(--y);}
+.ecard-top{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.eav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;color:var(--navy);}
+.en{font-size:13px;font-weight:800;margin-bottom:1px;}
+.er{font-size:10px;color:var(--muted);}
+.emeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.bdg{display:inline-block;padding:2px 6px;border-radius:2px;font-size:8px;font-weight:800;text-transform:uppercase;}
+.bdy{background:rgba(245,197,24,.12);color:var(--y);}
+.bdg2{background:rgba(34,197,94,.12);color:#22c55e;}
+.bdb{background:rgba(26,155,181,.12);color:#1a9bb5;}
+</style><style>
+.jd-cats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:13px;}
+.jdlist{display:flex;flex-direction:column;gap:3px;}
+.jdi{background:var(--card);padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;border-left:3px solid transparent;transition:all .2s;}
+.jdi:hover{border-left-color:var(--y);}
+.jdiico{width:30px;height:30px;background:rgba(245,197,24,.1);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.jdit{font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:2px;}
+.jdim{font-size:9px;color:var(--muted);}
+.jdiv{font-size:8px;color:var(--muted);margin-left:auto;flex-shrink:0;}
+.jdsr{background:var(--card);border:2px solid var(--bdr);border-radius:4px;padding:7px 10px;color:#fff;font-size:12px;font-family:inherit;outline:none;width:100%;margin-bottom:11px;}
+.jdsr::placeholder{color:var(--muted);}
+.jdsr:focus{border-color:var(--y);}
+.atabs{display:flex;border-bottom:2px solid rgba(245,197,24,.14);margin-bottom:24px;overflow-x:auto;}
+.atab{padding:9px 14px;background:transparent;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--muted);font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;text-transform:uppercase;white-space:nowrap;}
+.atab.on{color:var(--y);border-bottom-color:var(--y);}
+.apnl{display:none;}.apnl.on{display:block;}
+.agrid{display:flex;flex-direction:column;gap:3px;}
+.acard{background:var(--card);border-left:3px solid transparent;overflow:hidden;transition:all .2s;}
+.acard:hover{border-left-color:var(--y);}
+.aimg{height:80px;display:flex;align-items:center;justify-content:center;font-size:36px;background:#0f1e30;}
+.abody{padding:13px;}
+.acat{font-size:8px;font-weight:800;letter-spacing:2px;color:var(--y);text-transform:uppercase;margin-bottom:3px;}
+.atitle{font-size:13px;font-weight:900;text-transform:uppercase;margin-bottom:3px;}
+.adesc{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:7px;}
+.afoot{display:flex;align-items:center;justify-content:space-between;}
+.adate{font-size:9px;color:var(--muted);}
+.amore{font-size:9px;font-weight:800;color:var(--y);text-transform:uppercase;}
+.evlist{display:flex;flex-direction:column;gap:3px;}
+.evrow{background:var(--card);padding:12px 14px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid transparent;}
+.evrow.up{border-left-color:var(--y);}
+.evd{text-align:center;min-width:32px;flex-shrink:0;}
+.evday{font-size:18px;font-weight:900;color:var(--y);line-height:1;}
+.evmo{font-size:8px;font-weight:800;color:var(--muted);text-transform:uppercase;}
+.evst{font-size:8px;font-weight:800;text-transform:uppercase;margin-bottom:2px;}
+.evst.soon{color:var(--y);}.evst.done{color:var(--muted);}
+.evtitle{font-size:12px;font-weight:900;text-transform:uppercase;margin-bottom:2px;line-height:1.2;}
+.evmeta{font-size:10px;color:var(--muted);}
+.ecity{display:inline-block;background:rgba(245,197,24,.1);color:var(--y);padding:1px 5px;border-radius:2px;font-size:8px;font-weight:700;text-transform:uppercase;margin-left:4px;}
+.ng{display:flex;flex-direction:column;gap:3px;}
+.nmain{background:var(--card);border-top:3px solid var(--y);}
+.nmimg{height:120px;display:flex;align-items:center;justify-content:center;font-size:48px;background:#0f1e30;}
+.nmbody{padding:14px;}
+.nmcat{font-size:8px;font-weight:800;letter-spacing:2px;color:var(--y);text-transform:uppercase;margin-bottom:5px;}
+.nmtitle{font-size:15px;font-weight:900;text-transform:uppercase;margin-bottom:7px;line-height:1.15;}
+.nmtxt{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:9px;}
+.nmft{display:flex;align-items:center;justify-content:space-between;}
+.ndate{font-size:9px;color:var(--muted);}
+.nread{font-size:9px;font-weight:800;color:var(--y);cursor:pointer;}
+.ni{background:var(--card);padding:12px;display:flex;gap:9px;border-left:3px solid transparent;transition:all .2s;}
+.ni:hover{border-left-color:var(--y);}
+.niico{font-size:20px;flex-shrink:0;}
+.nicat{font-size:8px;font-weight:800;color:var(--y);text-transform:uppercase;margin-bottom:2px;}
+.nititle{font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:2px;line-height:1.2;}
+.nidate{font-size:9px;color:var(--muted);}
+footer{background:#080f1c;border-top:4px solid var(--y);padding:28px 16px;position:relative;z-index:1;}
+.ftlogo{font-size:18px;font-weight:800;font-style:italic;margin-bottom:3px;}
+.ftlogo b{color:var(--y);}
+.ftsince{font-size:8px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.ftlinks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:13px;}
+.ftlinks a{color:var(--muted);text-decoration:none;font-size:10px;font-weight:700;text-transform:uppercase;}
+.ftc{font-size:11px;color:var(--muted);line-height:1.9;margin-bottom:14px;}
+.ftc a{color:var(--y);text-decoration:none;}
+.ftsoul{text-align:center;font-size:12px;font-style:italic;color:rgba(255,255,255,.1);padding-top:13px;border-top:1px solid rgba(255,255,255,.05);}
+</style><style>
+.ov{display:none;position:fixed;inset:0;background:rgba(4,10,20,.93);z-index:1000;align-items:flex-end;justify-content:center;}
+.ov.on{display:flex;}
+.md{background:var(--panel);border-top:4px solid var(--y);border-radius:12px 12px 0 0;width:100%;max-height:88vh;overflow-y:auto;padding:24px 16px 36px;position:relative;animation:su .3s ease;}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mc{position:absolute;top:11px;right:11px;background:rgba(255,255,255,.08);border:none;color:var(--muted);width:26px;height:26px;border-radius:4px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:monospace;}
+.md h3{font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:-.5px;margin-bottom:3px;}
+.mrole{color:var(--y);font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:15px;}
+.fg{margin-bottom:11px;}
+.fg label{display:block;font-size:9px;font-weight:800;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px;}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:4px;padding:9px 10px;color:#fff;font-size:13px;font-family:inherit;outline:none;transition:border-color .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--y);}
+.fg select option{background:var(--panel);}
+.fg textarea{resize:vertical;min-height:68px;}
+.msub{width:100%;background:var(--y);color:var(--navy);border:none;padding:12px;border-radius:4px;font-size:11px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:4px;text-transform:uppercase;letter-spacing:1px;}
+.sov{display:none;position:fixed;inset:0;background:rgba(4,10,20,.93);z-index:1000;align-items:flex-end;justify-content:center;}
+.sov.on{display:flex;}
+.smd{background:var(--panel);border-top:4px solid var(--y);border-radius:12px 12px 0 0;width:100%;max-height:88vh;overflow-y:auto;padding:24px 16px 36px;position:relative;animation:su .3s ease;}
+.sp{background:rgba(255,255,255,.07);height:3px;margin-bottom:22px;}
+.spb{height:100%;background:var(--y);transition:width .4s ease;}
+.sq{display:none;}.sq.on{display:block;}
+.sqnum{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--y);text-transform:uppercase;margin-bottom:7px;}
+.sqtxt{font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:-.5px;margin-bottom:18px;line-height:1.2;}
+.sopts{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;}
+.sopt{padding:10px 12px;background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.08);border-radius:4px;cursor:pointer;font-size:13px;transition:all .2s;display:flex;align-items:center;gap:8px;}
+.sopt::before{content:'';width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-radius:50%;flex-shrink:0;transition:all .2s;}
+.sopt.sel{border-color:var(--y);background:rgba(245,197,24,.1);}
+.sopt.sel::before{background:var(--y);border-color:var(--y);}
+.sscl{display:flex;gap:4px;margin-bottom:6px;}
+.ssb{flex:1;padding:9px 1px;background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.08);border-radius:4px;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center;transition:all .2s;}
+.ssb.sel{background:var(--y);border-color:var(--y);color:var(--navy);}
+.sslbl{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:20px;}
+.sta{width:100%;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:4px;padding:9px;color:#fff;font-size:12px;font-family:inherit;outline:none;resize:none;min-height:76px;margin-bottom:20px;}
+.sta:focus{border-color:var(--y);}
+.snav{display:flex;gap:7px;justify-content:flex-end;}
+.sprev{background:transparent;border:2px solid rgba(255,255,255,.12);color:var(--muted);padding:8px 14px;border-radius:4px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;text-transform:uppercase;}
+.snext{background:var(--y);border:none;color:var(--navy);padding:8px 14px;border-radius:4px;font-size:10px;font-weight:900;cursor:pointer;font-family:inherit;text-transform:uppercase;}
+.sdone{display:none;text-align:center;padding:24px 0;}
+.sdone.on{display:block;}
+.sdi{font-size:52px;margin-bottom:10px;}
+.sdt{font-size:19px;font-weight:900;text-transform:uppercase;margin-bottom:7px;}
+.sdt span{color:var(--y);}
+.sds{color:var(--muted);font-size:12px;line-height:1.6;}
+.xov{display:none;position:fixed;inset:0;background:rgba(4,10,20,.93);z-index:1000;align-items:flex-end;justify-content:center;}
+.xov.on{display:flex;}
+.xmd{background:var(--panel);border-top:4px solid var(--y);border-radius:12px 12px 0 0;width:100%;max-height:90vh;overflow-y:auto;padding:24px 16px 36px;position:relative;animation:su .3s ease;}
+.jdcat{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--y);text-transform:uppercase;margin-bottom:5px;}
+.jdtitle{font-size:17px;font-weight:900;text-transform:uppercase;margin-bottom:3px;}
+.jdmeta{font-size:10px;color:var(--muted);margin-bottom:13px;}
+.jdacts{display:flex;gap:5px;margin-bottom:16px;}
+.jdab{border:2px solid var(--bdr);background:transparent;color:var(--muted);padding:6px 10px;border-radius:3px;font-size:9px;font-weight:700;cursor:pointer;font-family:inherit;text-transform:uppercase;}
+.jdab:hover{border-color:var(--y);color:var(--y);}
+.xsec{margin-bottom:16px;}
+.xsect{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--y);text-transform:uppercase;margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid rgba(245,197,24,.14);}
+.xsec p{font-size:12px;color:rgba(255,255,255,.8);line-height:1.7;}
+.xlis{display:flex;flex-direction:column;gap:4px;}
+.xli{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:rgba(255,255,255,.8);line-height:1.5;}
+.xli::before{content:'▸';color:var(--y);flex-shrink:0;font-size:10px;margin-top:1px;}
+.xkoms{display:flex;flex-wrap:wrap;gap:4px;}
+.xkom{background:var(--card);padding:4px 9px;border-radius:3px;font-size:10px;color:rgba(255,255,255,.8);}
+.xkpis{display:flex;flex-wrap:wrap;gap:4px;}
+.xkpi{background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.2);padding:4px 9px;border-radius:3px;font-size:10px;color:var(--y);}
+.empov{display:none;position:fixed;inset:0;background:rgba(4,10,20,.93);z-index:1000;align-items:flex-end;justify-content:center;}
+.empov.on{display:flex;}
+.empmd{background:var(--panel);border-top:4px solid var(--y);border-radius:12px 12px 0 0;width:100%;max-height:90vh;overflow-y:auto;padding:24px 16px 36px;position:relative;animation:su .3s ease;}
+.emph{display:flex;align-items:center;gap:10px;margin-bottom:15px;}
+.empav{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;color:var(--navy);}
+.empn{font-size:17px;font-weight:900;text-transform:uppercase;margin-bottom:2px;}
+.empr{font-size:11px;color:var(--muted);}
+.ekrow{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:14px;}
+.ekpi{background:var(--card);padding:9px 7px;text-align:center;}
+.ekpiv{font-size:13px;font-weight:900;color:var(--y);margin-bottom:2px;}
+.ekpil{font-size:8px;color:var(--muted);text-transform:uppercase;}
+.tline{position:relative;padding-left:18px;}
+.tline::before{content:'';position:absolute;left:4px;top:5px;bottom:5px;width:2px;background:rgba(245,197,24,.2);}
+.tli{position:relative;margin-bottom:12px;}
+.tli::before{content:'';position:absolute;left:-15px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--card);border:2px solid var(--y);}
+.tli.cur::before{background:var(--y);}
+.tlid{font-size:9px;color:var(--muted);margin-bottom:2px;}
+.tlir{font-size:12px;font-weight:800;text-transform:uppercase;margin-bottom:1px;}
+.tlie{font-size:10px;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Ocean <b>Basket</b><span class="kzp">🇰🇿 КЗ</span></div>
+  <div class="nl">
+    <a href="#vacancies">Вакансии</a>
+    <a href="#surveys">Опросы</a>
+    <a href="#analytics">Аналитика</a>
+    <a href="#people">Команда</a>
+    <a href="#jobdesc">Инструкции</a>
+    <a href="#activities">Активности</a>
+    <a href="#vacancies" class="ncta">Работа</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hgrid"></div>
+  <div class="hi">
+    <div class="htag">Epic Seafood Since 1995 · HR Portal Казахстан</div>
+    <div class="htitle">Присоединяйся<br>к команде<br><span class="yy">Ocean Basket</span></div>
+    <div class="hsoul">We Serve The World Seafood With Soul</div>
+    <p class="hdesc">7 ресторанов в Алматы и Астане. Команда, где щедрость — это не слово, а образ жизни. Host like family.</p>
+    <div class="hbtns"><a href="#vacancies" class="bty">Смотреть вакансии</a><a href="#activities" class="bto">Жизнь в команде</a></div>
+    <div class="stg">
+      <div class="stb"><div class="stn">7</div><div class="stl">Ресторанов в КЗ</div></div>
+      <div class="stb"><div class="stn">400+</div><div class="stl">Сотрудников</div></div>
+      <div class="stb"><div class="stn">84%</div><div class="stl">eNPS команды</div></div>
+      <div class="stb"><div class="stn">12</div><div class="stl">Открытых ролей</div></div>
+    </div>
+    <div class="vrow" style="margin-top:3px;">
+      <div class="vv"><div class="ve">🎁</div><div class="vn">Щедрость</div></div>
+      <div class="vv"><div class="ve">❤️</div><div class="vn">Душа</div></div>
+      <div class="vv"><div class="ve">🏠</div><div class="vn">Семья</div></div>
+      <div class="vv"><div class="ve">🌱</div><div class="vn">Вместе</div></div>
+      <div class="vv"><div class="ve">✨</div><div class="vn">Опыт</div></div>
+    </div>
+  </div>
+  <div class="hstr"></div>
+</section>
+
+<div class="mq"><div class="mqt">
+  <span class="mqi">🐟 Алматы — 4 ресторана</span><span class="mqi">🦐 Астана — 3 ресторана</span>
+  <span class="mqi">🌊 Epic Seafood Since 1995</span><span class="mqi">🎁 Generosity is our way</span>
+  <span class="mqi">🐟 Алматы — 4 ресторана</span><span class="mqi">🦐 Астана — 3 ресторана</span>
+  <span class="mqi">🌊 Epic Seafood Since 1995</span><span class="mqi">🎁 Generosity is our way</span>
+  <span class="mqi">🐟 Алматы — 4 ресторана</span><span class="mqi">🦐 Астана — 3 ресторана</span>
+</div></div>
+
+<section id="vacancies" class="bgp">
+<div class="sec">
+  <div class="sey">Карьера в Казахстане</div>
+  <div class="sh">ОТКРЫТЫЕ <span class="yy">ВАКАНСИИ</span></div>
+  <div class="yr"></div>
+  <p class="ssub">Не просто работа — возможность стать частью команды, где щедрость и тепло — ежедневная реальность.</p>
+  <div class="fw">
+    <div class="fr"><span class="flbl">Отдел:</span>
+      <button class="fb on" onclick="fCat('all',this)">Все</button>
+      <button class="fb" onclick="fCat('hr',this)">HR</button>
+      <button class="fb" onclick="fCat('kitchen',this)">Кухня</button>
+      <button class="fb" onclick="fCat('service',this)">Сервис</button>
+      <button class="fb" onclick="fCat('mgmt',this)">Управление</button>
+    </div>
+    <div class="fr"><span class="flbl">Город:</span>
+      <button class="fb on" onclick="fCity('all',this)">Все</button>
+      <button class="fb" onclick="fCity('Алматы',this)">Алматы</button>
+      <button class="fb" onclick="fCity('Астана',this)">Астана</button>
+    </div>
+  </div>
+  <div class="vg" id="vacGrid">
+    <div class="vc" data-cat="hr" data-city="Алматы"><div class="vcdept">HR Analytics</div><div class="vctitle">HR-аналитик</div><div class="vcdesc">Сбор и анализ HR-метрик по всей сети КЗ, дашборды, прогнозирование текучести, data-driven рекомендации.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Алматы</span><span class="tg tgr">🔥 Горящая</span></div><div class="vcft"><span class="vcsal">от 800 000 ₸</span><button class="vcbtn" onclick="openApply('HR-аналитик','Алматы')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="mgmt" data-city="Алматы"><div class="vcdept">C-Level</div><div class="vctitle">Коммерческий директор</div><div class="vcdesc">Стратегическое управление коммерческой деятельностью сети КЗ: рост выручки, партнёрства, маркетинг.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Алматы</span><span class="tg tgr">⭐ Топ</span></div><div class="vcft"><span class="vcsal">1 000 000 — 1 500 000 ₸</span><button class="vcbtn" onclick="openApply('Коммерческий директор','Алматы')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="service" data-city="Астана"><div class="vcdept">Bar &amp; Beverage</div><div class="vctitle">Бренд Бар</div><div class="vcdesc">Разработка барного концепта OB в Казахстане. Авторские коктейли, обучение барменов.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Астана</span><span class="tg tgr">🆕 Новая</span></div><div class="vcft"><span class="vcsal">от 500 000 ₸</span><button class="vcbtn" onclick="openApply('Бренд Бар','Астана')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="hr" data-city="Астана"><div class="vcdept">HR Recruitment</div><div class="vctitle">Рекрутер</div><div class="vcdesc">Полный цикл подбора для ресторанов сети в Астане: от кухонного персонала до управленческих позиций.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Астана</span></div><div class="vcft"><span class="vcsal">от 350 000 ₸</span><button class="vcbtn" onclick="openApply('Рекрутер','Астана')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="kitchen" data-city="Алматы"><div class="vcdept">Кухня</div><div class="vctitle">Шеф-повар</div><div class="vcdesc">Возглавьте кухню флагманского ресторана в Алматы. Разработка меню, управление командой, контроль качества.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Алматы</span><span class="tg tgr">🔥 Горящая</span></div><div class="vcft"><span class="vcsal">от 600 000 ₸</span><button class="vcbtn" onclick="openApply('Шеф-повар','Алматы')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="kitchen" data-city="Астана"><div class="vcdept">Кухня</div><div class="vctitle">Су-шеф</div><div class="vcdesc">Координация кухонных процессов, обучение поваров. Правая рука шефа.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Астана</span></div><div class="vcft"><span class="vcsal">от 450 000 ₸</span><button class="vcbtn" onclick="openApply('Су-шеф','Астана')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="mgmt" data-city="Алматы"><div class="vcdept">Управление</div><div class="vctitle">Управляющий рестораном</div><div class="vcdesc">Операционное управление, P&amp;L ответственность, развитие команды и стандарты сервиса OB.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Алматы</span><span class="tg tgr">⭐ Топ</span></div><div class="vcft"><span class="vcsal">от 800 000 ₸</span><button class="vcbtn" onclick="openApply('Управляющий рестораном','Алматы')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="mgmt" data-city="Алматы"><div class="vcdept">Обучение</div><div class="vctitle">Тренинг-менеджер</div><div class="vcdesc">Разработка и проведение обучающих программ, адаптация новых сотрудников, оценка эффективности.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Алматы / Астана</span></div><div class="vcft"><span class="vcsal">от 550 000 ₸</span><button class="vcbtn" onclick="openApply('Тренинг-менеджер','Алматы')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="service" data-city="Астана"><div class="vcdept">Сервис</div><div class="vctitle">Старший официант</div><div class="vcdesc">Создание исключительного гостевого опыта. Знание рыбной кухни — преимущество.</div><div class="vctags"><span class="tg tgy">Гибкий график</span><span class="tg tgc">📍 Астана</span></div><div class="vcft"><span class="vcsal">от 350 000 ₸</span><button class="vcbtn" onclick="openApply('Старший официант','Астана')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="service" data-city="Алматы"><div class="vcdept">Сервис</div><div class="vctitle">Хостес / Администратор</div><div class="vcdesc">Первое лицо ресторана: встреча гостей, управление бронированиями, тёплая атмосфера.</div><div class="vctags"><span class="tg tgy">Частичная занятость</span><span class="tg tgc">📍 Алматы</span></div><div class="vcft"><span class="vcsal">от 260 000 ₸</span><button class="vcbtn" onclick="openApply('Хостес','Алматы')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="service" data-city="Астана"><div class="vcdept">Поддержка</div><div class="vctitle">Специалист по закупкам</div><div class="vcdesc">Работа с поставщиками морепродуктов в КЗ и на импорте. Логистика, контроль качества.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Астана</span></div><div class="vcft"><span class="vcsal">от 480 000 ₸</span><button class="vcbtn" onclick="openApply('Специалист по закупкам','Астана')">Откликнуться</button></div></div>
+    <div class="vc" data-cat="kitchen" data-city="Алматы"><div class="vcdept">Кухня</div><div class="vctitle">Повар горячего цеха</div><div class="vcdesc">Приготовление блюд из морепродуктов по стандартам OB. Опыт от 2 лет обязателен.</div><div class="vctags"><span class="tg tgy">Full-time</span><span class="tg tgc">📍 Алматы</span></div><div class="vcft"><span class="vcsal">от 320 000 ₸</span><button class="vcbtn" onclick="openApply('Повар горячего цеха','Алматы')">Откликнуться</button></div></div>
+  </div>
+</div></section><div class="yd"></div>
+
+<section id="surveys" class="bgn">
+<div class="sec">
+  <div class="sey">HR Аналитика</div>
+  <div class="sh">ОПРОСЫ <span class="yy">СОТРУДНИКОВ</span></div>
+  <div class="yr"></div>
+  <p class="ssub">Generosity is our way — мы даём больше, в том числе внимания каждому. 9 типов опросов для полной картины состояния команды.</p>
+  <div class="sg">
+    <div class="sc feat"><div class="sc-ico">🔥</div><div class="sc-name">Вовлечённость (eNPS)</div><div class="sc-desc">Эмоциональная связь с брендом, готовность рекомендовать OB как работодателя.</div><div class="sc-ft"><span class="sc-time">⏱ 8 мин</span><button class="sc-btn" onclick="openSurvey('engagement')">Начать</button></div></div>
+    <div class="sc"><div class="sc-ico">😊</div><div class="sc-name">Удовлетворённость</div><div class="sc-desc">Условия труда, work-life balance, отношения с руководством.</div><div class="sc-ft"><span class="sc-time">⏱ 6 мин</span><button class="sc-btn" onclick="openSurvey('satisfaction')">Начать</button></div></div>
+    <div class="sc"><div class="sc-ico">🚀</div><div class="sc-name">Онбординг</div><div class="sc-desc">Для новых сотрудников: качество введения в должность, ясность задач.</div><div class="sc-ft"><span class="sc-time">⏱ 5 мин</span><button class="sc-btn" onclick="openSurvey('onboarding')">Начать</button></div></div>
+    <div class="sc"><div class="sc-ico">🌡️</div><div class="sc-name">Пульс-опрос</div><div class="sc-desc">Быстрый еженедельный замер настроения. Catching problems before they grow.</div><div class="sc-ft"><span class="sc-time">⏱ 2 мин</span><button class="sc-btn" onclick="openSurvey('pulse')">Начать</button></div></div>
+    <div class="sc"><div class="sc-ico">🔄</div><div class="sc-name">Оценка 360°</div><div class="sc-desc">Многосторонняя обратная связь: руководитель, коллеги, подчинённые.</div><div class="sc-ft"><span class="sc-time">⏱ 15 мин</span><button class="sc-btn" onclick="openSurvey('feedback360')">Начать</button></div></div>
+    <div class="sc"><div class="sc-ico">🚪</div><div class="sc-name">Exit-интервью</div><div class="sc-desc">Причины ухода, оценка опыта в OB, рекомендации — честный разговор.</div><div class="sc-ft"><span class="sc-time">⏱ 10 мин</span><button class="sc-btn" onclick="openSurvey('exit')">Начать</button></div></div>
+    <div class="sc"><div class="sc-ico">📚</div><div class="sc-name">Потребности в обучении</div><div class="sc-desc">Навыки для развития, форматы обучения, карьерные амбиции.</div><div class="sc-ft"><span class="sc-time">⏱ 7 мин</span><button class="sc-btn" onclick="openSurvey('learning')">Начать</button></div></div>
+    <div class="sc"><div class="sc-ico">🛡️</div><div class="sc-name">Психол. безопасность</div><div class="sc-desc">Могут ли сотрудники говорить открыто? Always Real — основа культуры.</div><div class="sc-ft"><span class="sc-time">⏱ 5 мин</span><button class="sc-btn" onclick="openSurvey('safety')">Начать</button></div></div>
+    <div class="sc"><div class="sc-ico">🌊</div><div class="sc-name">Культура и ценности OB</div><div class="sc-desc">Живут ли ценности Ocean Basket в каждом ресторане Казахстана?</div><div class="sc-ft"><span class="sc-time">⏱ 6 мин</span><button class="sc-btn" onclick="openSurvey('culture')">Начать</button></div></div>
+  </div>
+</div></section><div class="yd"></div>
+
+<section id="analytics" class="bgp">
+<div class="sec">
+  <div class="sey">Данные по Казахстану</div>
+  <div class="sh">HR-АНАЛИТИКА <span class="yy">СЕТИ OB</span></div>
+  <div class="yr"></div>
+  <p class="ssub">Obsessed with experience — не только в отношении гостей, но и команды. Все данные в одной системе.</p>
+  <div class="mr">
+    <div class="met"><div class="meti">📊</div><div class="metv">84%</div><div class="metl">eNPS по КЗ</div></div>
+    <div class="met"><div class="meti">💼</div><div class="metv">91%</div><div class="metl">Удержание</div></div>
+    <div class="met"><div class="meti">⏱️</div><div class="metv">22 дн</div><div class="metl">Закрытие вакансии</div></div>
+    <div class="met"><div class="meti">🎯</div><div class="metv">4.4/5</div><div class="metl">Вовлечённость</div></div>
+  </div>
+  <div class="flist">
+    <div class="frow2"><div class="fi">🏙️</div><div class="ft"><h4>Аналитика по городам</h4><p>Сравнение метрик Алматы и Астаны — лучшие практики и зоны роста.</p></div></div>
+    <div class="frow2"><div class="fi">📈</div><div class="ft"><h4>Треккинг динамики</h4><p>Отслеживание HR-метрик во времени. Видим тренды раньше проблемы.</p></div></div>
+    <div class="frow2"><div class="fi">🤖</div><div class="ft"><h4>Предиктивная аналитика</h4><p>AI-прогнозирование вероятности ухода и рекомендации по удержанию.</p></div></div>
+    <div class="frow2"><div class="fi">📋</div><div class="ft"><h4>Отчёты для менеджмента</h4><p>Еженедельные дайджесты для управляющих каждого ресторана.</p></div></div>
+    <div class="frow2"><div class="fi">🔒</div><div class="ft"><h4>Анонимность гарантирована</h4><p>Агрегация данных исключает идентификацию при менее 5 чел. в группе.</p></div></div>
+    <div class="frow2"><div class="fi">🇰🇿</div><div class="ft"><h4>Локальная специфика</h4><p>Учёт казахстанского трудового законодательства и культурных особенностей.</p></div></div>
+  </div>
+  <div class="bbox">
+    <h3>📊 Мониторинг рынка труда</h3>
+    <p>Ежеквартальный мониторинг компенсационных пакетов конкурентов на рынке Казахстана. Позволяет своевременно выявлять разрывы и принимать обоснованные решения по корректировке вилок.</p>
+    <small>* Закрытый аналитический отчёт для HR и руководства. Источники: hh.kz, LinkedIn, SuperJob.kz. Предоставляется по запросу.</small>
+    <button class="breq" onclick="alert('Запрос отправлен на hr.kz@oceanbasket.com')">Запросить отчёт</button>
+  </div>
+</div></section><div class="yd"></div>
+
+<section id="people" class="bgn">
+<div class="sec">
+  <div class="sey">HR · База данных</div>
+  <div class="sh">СОТРУДНИКИ <span class="yy">КОМПАНИИ</span></div>
+  <div class="yr"></div>
+  <p class="ssub">История каждого сотрудника, стаж, кадровые перемещения — всё в одном месте.</p>
+  <div class="pnote">💡 <b>Демо-режим.</b> Следующий шаг — подключить <a onclick="alert('Инструкция по подключению Google Sheets будет отправлена на hr.kz@oceanbasket.com')">Google Sheets</a> как базу данных — изменения в таблице будут отображаться на сайте автоматически.</div>
+  <div class="pstats">
+    <div class="ps"><div class="psn">8</div><div class="psl">Всего в базе</div></div>
+    <div class="ps"><div class="psn">2.4</div><div class="psl">Средний стаж (лет)</div></div>
+    <div class="ps"><div class="psn">3</div><div class="psl">Повышений за год</div></div>
+    <div class="ps"><div class="psn">2</div><div class="psl">Города</div></div>
+  </div>
+  <div class="ptb">
+    <input class="psrch" id="empSearch" type="text" placeholder="Поиск по имени, должности...">
+    <button class="fb on" onclick="fEmpD('all',this)">Все</button>
+    <button class="fb" onclick="fEmpD('HR',this)">HR</button>
+    <button class="fb" onclick="fEmpD('Кухня',this)">Кухня</button>
+    <button class="fb" onclick="fEmpD('Сервис',this)">Сервис</button>
+    <button class="fb" onclick="fEmpD('Управление',this)">Управление</button>
+    <button class="addbtn" onclick="document.getElementById('addEmpOv').classList.add('on');document.body.style.overflow='hidden'">+ Добавить</button>
+  </div>
+  <div class="emp-list" id="empList"></div>
+</div></section><div class="yd"></div>
+
+<section id="jobdesc" class="bgp">
+<div class="sec">
+  <div class="sey">HR · Документы</div>
+  <div class="sh">ДОЛЖНОСТНЫЕ <span class="yy">ИНСТРУКЦИИ</span></div>
+  <div class="yr"></div>
+  <p class="ssub">Актуальные должностные инструкции по всем позициям. Версионирование, просмотр, печать и скачивание.</p>
+  <input class="jdsr" id="jdSearch" type="text" placeholder="Поиск по должности...">
+  <div class="jd-cats">
+    <button class="fb on" onclick="filterJD('all',this)">Все (12)</button>
+    <button class="fb" onclick="filterJD('Управление',this)">Управление</button>
+    <button class="fb" onclick="filterJD('HR',this)">HR</button>
+    <button class="fb" onclick="filterJD('Кухня',this)">Кухня</button>
+    <button class="fb" onclick="filterJD('Сервис',this)">Сервис</button>
+    <button class="fb" onclick="filterJD('Поддержка',this)">Поддержка</button>
+  </div>
+  <div class="jdlist" id="jdList"></div>
+  <div style="margin-top:12px;"><button class="addbtn" onclick="document.getElementById('addJDOv').classList.add('on');document.body.style.overflow='hidden'">+ Добавить инструкцию</button></div>
+</div></section><div class="yd"></div>
+
+<section id="activities" class="bgn">
+<div class="sec">
+  <div class="sey">Жизнь команды</div>
+  <div class="sh">АКТИВНОСТИ <span class="yy">И НОВОСТИ</span></div>
+  <div class="yr"></div>
+  <div class="atabs">
+    <button class="atab on" onclick="showTab('actP',this)">🏄 Активности</button>
+    <button class="atab" onclick="showTab('evP',this)">📅 Мероприятия</button>
+    <button class="atab" onclick="showTab('newsP',this)">📰 Новости</button>
+  </div>
+  <div class="apnl on" id="actP">
+    <div class="agrid">
+      <div class="acard"><div class="aimg">🏃</div><div class="abody"><div class="acat">Спорт</div><div class="atitle">OB Run Club</div><div class="adesc">Еженедельные пробежки по набережной Алматы и Астаны. Все уровни подготовки.</div><div class="afoot"><span class="adate">Каждую субботу, 8:00</span><span class="amore">Присоединиться →</span></div></div></div>
+      <div class="acard"><div class="aimg">🍳</div><div class="abody"><div class="acat">Обучение</div><div class="atitle">Мастер-классы на кухне</div><div class="adesc">Шеф-повара OB проводят мастер-классы для сотрудников всех отделов.</div><div class="afoot"><span class="adate">2 раза в месяц</span><span class="amore">Записаться →</span></div></div></div>
+      <div class="acard"><div class="aimg">🧘</div><div class="abody"><div class="acat">Well-being</div><div class="atitle">OB Mindful Mondays</div><div class="adesc">Онлайн-сессии по медитации и управлению стрессом каждый понедельник.</div><div class="afoot"><span class="adate">Пн, 8:30</span><span class="amore">Подключиться →</span></div></div></div>
+      <div class="acard"><div class="aimg">🎮</div><div class="abody"><div class="acat">Развлечения</div><div class="atitle">Game Night OB</div><div class="adesc">Командные игры и викторины. Сотрудники из разных ресторанов знакомятся.</div><div class="afoot"><span class="adate">Последняя пятница месяца</span><span class="amore">Узнать больше →</span></div></div></div>
+      <div class="acard"><div class="aimg">📚</div><div class="abody"><div class="acat">Развитие</div><div class="atitle">OB Book Club</div><div class="adesc">Ежемесячный клуб по книгам о бизнесе, лидерстве и гостеприимстве.</div><div class="afoot"><span class="adate">1 раз в месяц</span><span class="amore">Вступить →</span></div></div></div>
+      <div class="acard"><div class="aimg">🤝</div><div class="abody"><div class="acat">Менторство</div><div class="atitle">OB Buddy Program</div><div class="adesc">Наставничество для новых сотрудников. Первые 90 дней с опытным коллегой.</div><div class="afoot"><span class="adate">Постоянно</span><span class="amore">Стать ментором →</span></div></div></div>
+    </div>
+  </div>
+  <div class="apnl" id="evP">
+    <div class="evlist">
+      <div class="evrow up"><div class="evd"><div class="evday">15</div><div class="evmo">Май</div></div><div><div class="evst soon">● Скоро</div><div class="evtitle">OB Team Day — Алматы 2025</div><div class="evmeta">Ежегодный день команды. Игры, награждения.<span class="ecity">Алматы</span></div></div></div>
+      <div class="evrow up"><div class="evd"><div class="evday">22</div><div class="evmo">Май</div></div><div><div class="evst soon">● Скоро</div><div class="evtitle">Финал конкурса «Лучший повар OB КЗ»</div><div class="evmeta">Межресторанный кулинарный конкурс.<span class="ecity">Астана</span></div></div></div>
+      <div class="evrow"><div class="evd"><div class="evday">10</div><div class="evmo">Июн</div></div><div><div class="evst soon">● Планируется</div><div class="evtitle">HR Breakfast — Стратегия 2H2025</div><div class="evmeta">Закрытая встреча HR-команды и руководства.<span class="ecity">Алматы</span></div></div></div>
+      <div class="evrow"><div class="evd"><div class="evday">12</div><div class="evmo">Апр</div></div><div><div class="evst done">✓ Прошло</div><div class="evtitle">Корпоративный Наурыз</div><div class="evmeta">Праздник с традиционными угощениями. 200+ участников.<span class="ecity">Алматы</span><span class="ecity">Астана</span></div></div></div>
+    </div>
+  </div>
+  <div class="apnl" id="newsP">
+    <div class="ng">
+      <div class="nmain"><div class="nmimg">🏆</div><div class="nmbody"><div class="nmcat">Награды</div><div class="nmtitle">Ocean Basket KZ — лучший работодатель HoReCa 2024 по версии hh.kz</div><p class="nmtxt">По итогам рейтинга hh.kz в категории «Гостеприимство и рестораны» Ocean Basket Казахстан вошёл в тройку лучших работодателей. Оценивались условия труда, возможности роста и зарплаты.</p><div class="nmft"><span class="ndate">28 апреля 2025</span><span class="nread">Читать →</span></div></div></div>
+      <div class="ni"><div class="niico">🏗️</div><div><div class="nicat">Развитие</div><div class="nititle">Открытие 8-го ресторана в Алматы — Q3 2025</div><div class="nidate">20 апреля 2025</div></div></div>
+      <div class="ni"><div class="niico">🎓</div><div><div class="nicat">Обучение</div><div class="nititle">Запуск OB Academy KZ — онлайн-платформы для персонала</div><div class="nidate">8 апреля 2025</div></div></div>
+      <div class="ni"><div class="niico">📈</div><div><div class="nicat">Результаты</div><div class="nititle">eNPS команды вырос до 84% — рост на 12 пунктов за год</div><div class="nidate">1 апреля 2025</div></div></div>
+      <div class="ni"><div class="niico">🤝</div><div><div class="nicat">Партнёрства</div><div class="nititle">OB KZ подписал партнёрство с Almaty Management University</div><div class="nidate">15 марта 2025</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="ftlogo">Ocean <b>Basket</b></div>
+  <div class="ftsince">Epic Seafood Since 1995 · 🇰🇿 Казахстан</div>
+  <div class="ftlinks">
+    <a href="#vacancies">Вакансии</a><a href="#surveys">Опросы</a>
+    <a href="#analytics">Аналитика</a><a href="#people">Команда</a>
+    <a href="#jobdesc">Инструкции</a><a href="#activities">Активности</a>
+  </div>
+  <div class="ftc">HR-отдел Казахстан<br><a href="tel:+77172000000">+7 (717) 200-00-00</a><br><a href="mailto:hr.kz@oceanbasket.com">hr.kz@oceanbasket.com</a></div>
+  <div class="ftsoul">We Serve The World Seafood With Soul 🌊</div>
+</footer>
+
+<div class="ov" id="applyOv"><div class="md">
+  <button class="mc" onclick="cOv('applyOv')">✕</button>
+  <h3>Откликнуться</h3><div class="mrole" id="applyRole"></div>
+  <div class="fg"><label>Имя *</label><input type="text" placeholder="Ваше имя"></div>
+  <div class="fg"><label>Email *</label><input type="email" placeholder="your@email.com"></div>
+  <div class="fg"><label>Телефон *</label><input type="tel" placeholder="+7 (7__) ___-__-__"></div>
+  <div class="fg"><label>Город</label><select><option>Алматы</option><option>Астана</option></select></div>
+  <div class="fg"><label>Опыт работы</label><select><option>Без опыта</option><option>До 1 года</option><option>1–3 года</option><option>3–5 лет</option><option>5+ лет</option></select></div>
+  <div class="fg"><label>Сопроводительное письмо</label><textarea placeholder="Почему вы хотите работать в Ocean Basket?"></textarea></div>
+  <button class="msub" onclick="cOv('applyOv');setTimeout(()=>alert('Отклик отправлен! HR-команда свяжется с вами в течение 2 рабочих дней.'),100)">Отправить отклик 🌊</button>
+</div></div>
+
+<div class="ov" id="addEmpOv"><div class="md">
+  <button class="mc" onclick="cOv('addEmpOv')">✕</button>
+  <h3>Добавить сотрудника</h3><div class="mrole">Новая запись</div>
+  <div class="fg"><label>Имя *</label><input id="ae-fn" type="text" placeholder="Имя"></div>
+  <div class="fg"><label>Фамилия *</label><input id="ae-ln" type="text" placeholder="Фамилия"></div>
+  <div class="fg"><label>Должность *</label><input id="ae-role" type="text" placeholder="Должность"></div>
+  <div class="fg"><label>Отдел</label><select id="ae-dept"><option>Управление</option><option>HR</option><option>Кухня</option><option>Сервис</option><option>Поддержка</option></select></div>
+  <div class="fg"><label>Ресторан</label><select id="ae-rest"><option>OB Алматы — Аль-Фараби</option><option>OB Алматы — Достык</option><option>OB Алматы — Есентай</option><option>OB Алматы — Мега</option><option>OB Астана — Хан Шатыр</option><option>OB Астана — Керуен</option><option>OB Астана — Центр</option></select></div>
+  <div class="fg"><label>Дата приёма *</label><input id="ae-date" type="date"></div>
+  <div class="fg"><label>Статус</label><select id="ae-status"><option>Активен</option><option>В отпуске</option><option>Испытательный срок</option></select></div>
+  <button class="msub" onclick="saveEmp()">Сохранить ✓</button>
+</div></div>
+
+<div class="ov" id="addJDOv"><div class="md">
+  <button class="mc" onclick="cOv('addJDOv')">✕</button>
+  <h3>Новая инструкция</h3><div class="mrole">Должностная инструкция</div>
+  <div class="fg"><label>Должность *</label><input id="jd-t" type="text" placeholder="Название должности"></div>
+  <div class="fg"><label>Отдел</label><select id="jd-d"><option>Управление</option><option>HR</option><option>Кухня</option><option>Сервис</option><option>Поддержка</option></select></div>
+  <div class="fg"><label>Описание роли *</label><textarea id="jd-desc" placeholder="Основная цель должности..."></textarea></div>
+  <div class="fg"><label>Обязанности (каждая с новой строки)</label><textarea id="jd-duties" placeholder="Управление командой&#10;Контроль качества..."></textarea></div>
+  <div class="fg"><label>Требования (каждое с новой строки)</label><textarea id="jd-reqs" placeholder="Опыт от 2 лет&#10;Знание HACCP..."></textarea></div>
+  <button class="msub" onclick="saveJD()">Сохранить ✓</button>
+</div></div>
+
+<div class="xov" id="jdDetailOv"><div class="xmd">
+  <button class="mc" onclick="cOv('jdDetailOv')">✕</button>
+  <div id="jdDContent"></div>
+</div></div>
+
+<div class="empov" id="empDetailOv"><div class="empmd">
+  <button class="mc" onclick="cOv('empDetailOv')">✕</button>
+  <div id="empDContent"></div>
+</div></div>
+
+<div class="sov" id="survOv"><div class="smd">
+  <button class="mc" onclick="cOv('survOv')">✕</button>
+  <div id="survContent"></div>
+  <div class="sdone" id="survDone">
+    <div class="sdi">🌊</div>
+    <div class="sdt">Рақмет! <span>Спасибо!</span></div>
+    <p class="sds">Ваши ответы анонимно сохранены в системе HR-аналитики OB Казахстан.</p>
+  </div>
+</div></div>
+<script>
+function cOv(id){document.getElementById(id).classList.remove('on');document.body.style.overflow='';}
+document.querySelectorAll('.ov,.sov,.xov,.empov').forEach(el=>el.addEventListener('click',function(e){if(e.target===this){this.classList.remove('on');document.body.style.overflow=''}}));
+let aC='all',aCity='all';
+function fCat(c,btn){aC=c;document.querySelectorAll('.fw .fr:nth-child(1) .fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');applyVF();}
+function fCity(c,btn){aCity=c;document.querySelectorAll('.fw .fr:nth-child(2) .fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');applyVF();}
+function applyVF(){document.querySelectorAll('.vc').forEach(c=>{c.style.display=((aC==='all'||c.dataset.cat===aC)&&(aCity==='all'||c.dataset.city===aCity))?'':'none';});}
+function openApply(role,city){document.getElementById('applyRole').textContent=role+' — '+city;document.getElementById('applyOv').classList.add('on');document.body.style.overflow='hidden';}
+function showTab(id,btn){document.querySelectorAll('.apnl').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.atab').forEach(b=>b.classList.remove('on'));document.getElementById(id).classList.add('on');btn.classList.add('on');}
+const SD={
+  engagement:{t:'Вовлечённость',q:[{type:'scale',text:'Насколько вероятно, что вы порекомендуете OB как место работы?',lo:'Совсем нет',hi:'Абсолютно точно'},{type:'opts',text:'Я готов(а) прилагать усилия выше ожидаемого?',opts:['Полностью согласен(а)','Скорее да','Нейтрально','Скорее нет','Нет']},{type:'text',text:'Что больше всего мотивирует вас на работе?'}]},
+  satisfaction:{t:'Удовлетворённость',q:[{type:'scale',text:'Оцените общую удовлетворённость условиями труда:',lo:'Очень низкая',hi:'Очень высокая'},{type:'opts',text:'Как вы оцениваете баланс работы и личной жизни?',opts:['Отличный','Хороший','Удовлетворительный','Плохой','Очень плохой']},{type:'text',text:'Что нужно изменить для улучшения условий работы?'}]},
+  onboarding:{t:'Онбординг',q:[{type:'scale',text:'Насколько комфортно вы чувствуете себя в новой роли?',lo:'Некомфортно',hi:'Очень комфортно'},{type:'opts',text:'Были ли вам чётко объяснены задачи?',opts:['Да, очень чётко','В целом да','Частично','Не очень','Нет']},{type:'text',text:'Что можно улучшить в процессе введения в должность?'}]},
+  pulse:{t:'Пульс-опрос',q:[{type:'scale',text:'Как вы себя чувствуете на работе на этой неделе?',lo:'Плохо',hi:'Отлично'},{type:'opts',text:'Что больше всего влияет на ваш настрой?',opts:['Рабочая нагрузка','Отношения в команде','Задачи','Личные факторы','Всё хорошо']},{type:'text',text:'Есть что-то важное для HR?'}]},
+  feedback360:{t:'Оценка 360°',q:[{type:'scale',text:'Насколько эффективно сотрудник взаимодействует с командой?',lo:'Очень слабо',hi:'Исключительно'},{type:'opts',text:'Оцените профессиональные компетенции:',opts:['Превосходит ожидания','Соответствует','Нуждается в развитии','Отстаёт']},{type:'text',text:'Какие 1-2 области развития вы рекомендуете?'}]},
+  exit:{t:'Exit-интервью',q:[{type:'opts',text:'Основная причина ухода:',opts:['Новые возможности','Компенсация','Отношения в коллективе','Условия труда','Личные обстоятельства']},{type:'scale',text:'Рекомендовали бы вы OB как работодателя?',lo:'Нет',hi:'Да'},{type:'text',text:'Что компания могла бы сделать иначе?'}]},
+  learning:{t:'Обучение',q:[{type:'opts',text:'Приоритетное направление развития:',opts:['Профессиональные навыки','Управление','Мягкие навыки','Цифровые инструменты','Языки']},{type:'scale',text:'Текущие возможности обучения соответствуют потребностям?',lo:'Совсем нет',hi:'Полностью'},{type:'text',text:'Какой навык хотите получить в ближайшие 6 месяцев?'}]},
+  safety:{t:'Психол. безопасность',q:[{type:'opts',text:'Могу ли я открыто высказать мнение без страха?',opts:['Да, всегда','Как правило да','Иногда','Редко','Никогда']},{type:'scale',text:'Насколько комфортно вам предлагать идеи?',lo:'Некомфортно',hi:'Очень комфортно'},{type:'text',text:'Что мешает вам открыто выражать мысли?'}]},
+  culture:{t:'Культура OB',q:[{type:'scale',text:'Насколько ценности OB совпадают с вашими?',lo:'Совсем нет',hi:'Полностью'},{type:'opts',text:'Корпоративная культура OB:',opts:['Вдохновляющая','Позитивная','Нейтральная','Устаревшая','Токсичная']},{type:'text',text:'Опишите культуру OB Казахстан одним словом:'}]}
+};
+let cS=null,cQ=0,ans=[];
+function openSurvey(k){cS=SD[k];cQ=0;ans=new Array(cS.q.length).fill(null);renderS();document.getElementById('survDone').classList.remove('on');document.getElementById('survContent').style.display='';document.getElementById('survOv').classList.add('on');document.body.style.overflow='hidden';}
+function renderS(){const s=cS,q=s.q[cQ],tot=s.q.length,pct=(cQ/tot*100).toFixed(0);let h=`<div class="sp"><div class="spb" style="width:${pct}%"></div></div><div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--y);margin-bottom:11px">${s.t}</div><div class="sq on"><div class="sqnum">Вопрос ${cQ+1} из ${tot}</div><div class="sqtxt">${q.text}</div>`;
+if(q.type==='opts'){h+=`<div class="sopts">`;q.opts.forEach((o,i)=>{h+=`<div class="sopt${ans[cQ]===i?' sel':''}" onclick="selO(${i})">${o}</div>`;});h+=`</div>`;}
+else if(q.type==='scale'){h+=`<div class="sscl">`;for(let i=1;i<=10;i++)h+=`<button class="ssb${ans[cQ]===i?' sel':''}" onclick="selS(${i})">${i}</button>`;h+=`</div><div class="sslbl"><span>${q.lo}</span><span>${q.hi}</span></div>`;}
+else h+=`<textarea class="sta" placeholder="Введите ваш ответ..." oninput="ans[cQ]=this.value">${ans[cQ]||''}</textarea>`;
+h+=`<div class="snav">${cQ>0?'<button class="sprev" onclick="prevQ()">← Назад</button>':''}<button class="snext" onclick="nextQ()">${cQ<tot-1?'Далее →':'Завершить ✓'}</button></div></div>`;
+document.getElementById('survContent').innerHTML=h;}
+function selO(i){ans[cQ]=i;renderS();}function selS(i){ans[cQ]=i;renderS();}
+function nextQ(){if(cQ<cS.q.length-1){cQ++;renderS();}else{document.getElementById('survContent').style.display='none';document.getElementById('survDone').classList.add('on');}}
+function prevQ(){if(cQ>0){cQ--;renderS();}}
+const AVC=['#F5C518','#1a9bb5','#22c55e','#d0372e','#8b5cf6','#f97316','#06b6d4','#ec4899'];
+let emps=[
+  {id:1,first:'Айгерим',last:'Сейткали',role:'HR-аналитик',dept:'HR',restaurant:'OB Алматы — Аль-Фараби',hireDate:'2021-03-15',status:'Активен',c:0,moves:[{date:'2021-03-15',role:'HR-менеджер',rest:'OB Алматы',type:'Приём'},{date:'2023-02-01',role:'Ст. HR-менеджер',rest:'OB Алматы',type:'Повышение'},{date:'2024-09-01',role:'HR-аналитик',rest:'OB Алматы',type:'Повышение'}]},
+  {id:2,first:'Данияр',last:'Абенов',role:'Управляющий рестораном',dept:'Управление',restaurant:'OB Астана — Хан Шатыр',hireDate:'2019-07-01',status:'Активен',c:1,moves:[{date:'2019-07-01',role:'Ст. официант',rest:'OB Алматы',type:'Приём'},{date:'2021-04-01',role:'Управляющий',rest:'OB Астана',type:'Перевод + повышение'}]},
+  {id:3,first:'Жансая',last:'Нурланова',role:'Рекрутер',dept:'HR',restaurant:'OB Астана — Керуен',hireDate:'2022-11-10',status:'Активен',c:2,moves:[{date:'2022-11-10',role:'HR-ассистент',rest:'OB Астана',type:'Приём'},{date:'2024-01-15',role:'Рекрутер',rest:'OB Астана',type:'Повышение'}]},
+  {id:4,first:'Арман',last:'Касымов',role:'Шеф-повар',dept:'Кухня',restaurant:'OB Алматы — Достык',hireDate:'2020-02-20',status:'Активен',c:3,moves:[{date:'2020-02-20',role:'Повар',rest:'OB Алматы',type:'Приём'},{date:'2021-06-01',role:'Су-шеф',rest:'OB Алматы',type:'Повышение'},{date:'2023-03-01',role:'Шеф-повар',rest:'OB Алматы — Достык',type:'Повышение'}]},
+  {id:5,first:'Дильназ',last:'Омарова',role:'Тренинг-менеджер',dept:'Управление',restaurant:'OB Алматы — Есентай',hireDate:'2021-08-05',status:'Активен',c:4,moves:[{date:'2021-08-05',role:'Официант',rest:'OB Алматы',type:'Приём'},{date:'2023-09-01',role:'Тренинг-менеджер',rest:'OB Алматы',type:'Повышение'}]},
+  {id:6,first:'Нурлан',last:'Байжанов',role:'Су-шеф',dept:'Кухня',restaurant:'OB Астана — Центр',hireDate:'2023-05-01',status:'Испытательный срок',c:5,moves:[{date:'2023-05-01',role:'Повар',rest:'OB Астана',type:'Приём'},{date:'2024-11-01',role:'Су-шеф',rest:'OB Астана',type:'Повышение'}]},
+  {id:7,first:'Алия',last:'Токтарова',role:'Ст. официант',dept:'Сервис',restaurant:'OB Алматы — Мега',hireDate:'2022-04-12',status:'В отпуске',c:6,moves:[{date:'2022-04-12',role:'Официант',rest:'OB Алматы',type:'Приём'},{date:'2023-10-01',role:'Ст. официант',rest:'OB Алматы',type:'Повышение'}]},
+  {id:8,first:'Серик',last:'Джаксыбеков',role:'Специалист по закупкам',dept:'Поддержка',restaurant:'OB Астана',hireDate:'2020-09-15',status:'Активен',c:7,moves:[{date:'2020-09-15',role:'Помощник по закупкам',rest:'OB Астана',type:'Приём'},{date:'2022-07-01',role:'Специалист по закупкам',rest:'OB Астана',type:'Повышение'}]}
+];
+let empDF='all',empS='';
+function getTenure(d){const s=new Date(d),n=new Date();return Math.max(0,+((n-s)/31557600000).toFixed(1));}
+function fmtD(d){const p=d.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
+function stBdg(s){if(s==='Активен')return`<span class="bdg bdg2">${s}</span>`;if(s==='В отпуске')return`<span class="bdg bdb">${s}</span>`;return`<span class="bdg bdy">${s}</span>`;}
+function fEmpD(d,btn){empDF=d;document.querySelectorAll('#people .fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderEmps();}
+function renderEmps(){
+  const list=emps.filter(e=>(empDF==='all'||e.dept===empDF)&&(!empS||(e.first+' '+e.last+' '+e.role).toLowerCase().includes(empS.toLowerCase())));
+  document.getElementById('empList').innerHTML=list.map(e=>`<div class="ecard" onclick="openEmp(${e.id})"><div class="ecard-top"><div class="eav" style="background:${AVC[e.c]}">${e.first[0]}${e.last[0]}</div><div><div class="en">${e.first} ${e.last}</div><div class="er">${e.role} · ${e.restaurant}</div></div></div><div class="emeta">${stBdg(e.status)}<span class="bdg bdy">${getTenure(e.hireDate)} лет</span><span style="font-size:10px;color:var(--muted)">${e.moves.length} перемещений</span></div></div>`).join('');
+}
+function openEmp(id){
+  const e=emps.find(x=>x.id===id);if(!e)return;
+  document.getElementById('empDContent').innerHTML=`<div class="emph"><div class="empav" style="background:${AVC[e.c]}">${e.first[0]}${e.last[0]}</div><div><div class="empn">${e.first} ${e.last}</div><div class="empr">${e.role} · ${e.dept}</div></div></div><div class="ekrow"><div class="ekpi"><div class="ekpiv">${getTenure(e.hireDate)} лет</div><div class="ekpil">Стаж</div></div><div class="ekpi"><div class="ekpiv">${fmtD(e.hireDate)}</div><div class="ekpil">Приём</div></div><div class="ekpi"><div class="ekpiv">${e.moves.length}</div><div class="ekpil">Перемещений</div></div></div>${stBdg(e.status)}<div style="font-size:9px;font-weight:800;letter-spacing:2px;color:var(--y);text-transform:uppercase;margin:14px 0 9px;padding-top:12px;border-top:1px solid rgba(245,197,24,.15)">История перемещений</div><div class="tline">${e.moves.map((m,i)=>`<div class="tli${i===e.moves.length-1?' cur':''}"><div class="tlid">${fmtD(m.date)} · <span style="color:var(--y)">${m.type}</span></div><div class="tlir">${m.role}</div><div class="tlie">${m.rest}</div></div>`).join('')}</div>`;
+  document.getElementById('empDetailOv').classList.add('on');document.body.style.overflow='hidden';
+}
+function saveEmp(){
+  const fn=document.getElementById('ae-fn').value.trim(),ln=document.getElementById('ae-ln').value.trim(),role=document.getElementById('ae-role').value.trim(),date=document.getElementById('ae-date').value;
+  if(!fn||!ln||!role||!date){alert('Заполните: Имя, Фамилия, Должность, Дата приёма');return;}
+  emps.push({id:emps.length+1,first:fn,last:ln,role,dept:document.getElementById('ae-dept').value,restaurant:document.getElementById('ae-rest').value,hireDate:date,status:document.getElementById('ae-status').value,c:emps.length%AVC.length,moves:[{date,role,rest:document.getElementById('ae-rest').value,type:'Приём'}]});
+  cOv('addEmpOv');['ae-fn','ae-ln','ae-role','ae-date'].forEach(id=>document.getElementById(id).value='');
+  renderEmps();
+}
+document.getElementById('empSearch').addEventListener('input',function(){empS=this.value;renderEmps();});
+renderEmps();
+</script><script>
+const JICO={Управление:'👔',HR:'🎯',Кухня:'👨‍🍳',Сервис:'🤝',Поддержка:'📦'};
+const jdBase=[
+  {id:1,dept:'Управление',t:'Управляющий рестораном',v:'v2.1',upd:'01.03.2025',desc:'Полная операционная ответственность за деятельность ресторана, выполнение финансовых показателей, управление персоналом.',duties:['Управление ежедневными операциями','Достижение плановых показателей P&L','Найм, обучение и развитие команды (15–40 чел.)','Контроль стандартов OB по сервису и качеству'],reqs:['Опыт управления рестораном от 3 лет','Опыт работы с P&L','Знание HACCP'],komps:['Лидерство','Финансовая грамотность','Ориентация на гостя'],kpis:['Выполнение бюджета ≥100%','NPS гостей ≥4.5']},
+  {id:2,dept:'Управление',t:'Коммерческий директор',v:'v1.0',upd:'15.02.2025',desc:'Стратегическое руководство коммерческой деятельностью сети Ocean Basket Казахстан.',duties:['Разработка коммерческой стратегии','Управление P&L всей сети','Развитие B2B-партнёрств','Руководство маркетинговыми кампаниями'],reqs:['Опыт от 5 лет на аналогичной позиции','Знание рынка HoReCa Казахстана','Свободный английский язык'],komps:['Стратегическое мышление','Управление P&L','Переговоры'],kpis:['Рост выручки ≥15% г/г','EBITDA margin ≥18%']},
+  {id:3,dept:'Управление',t:'Тренинг-менеджер',v:'v1.2',upd:'10.04.2025',desc:'Разработка и проведение обучающих программ для всех категорий персонала Ocean Basket Казахстан.',duties:['Разработка программ обучения','Проведение вводных тренингов','Оценка эффективности обучения','Ведение базы знаний'],reqs:['Опыт в L&D от 2 лет','Навыки разработки материалов','Уверенные навыки презентации'],komps:['Фасилитация','Разработка материалов','Организация'],kpis:['Охват обучением ≥95%','NPS тренингов ≥4.3']},
+  {id:4,dept:'HR',t:'HR-аналитик',v:'v1.0',upd:'01.04.2025',desc:'Сбор, обработка и анализ HR-данных по всей сети OB Казахстан. Построение отчётов и дашбордов.',duties:['Сбор HR-метрик по 7 ресторанам','Построение дашбордов в Power BI','Анализ текучести и вовлечённости','Подготовка отчётов для руководства','Зарплатный бенчмаркинг'],reqs:['Опыт в HR-аналитике от 1 года','Уверенное владение Excel / Google Sheets','Понимание HR-метрик (eNPS, текучесть)'],komps:['Анализ данных','Power BI / Tableau','Excel','HR-метрики'],kpis:['Еженедельный дашборд 100% в срок','Точность прогнозов ±5%']},
+  {id:5,dept:'HR',t:'Рекрутер',v:'v2.0',upd:'20.03.2025',desc:'Полный цикл подбора персонала для ресторанов сети Ocean Basket Казахстан.',duties:['Поиск и привлечение кандидатов','Проведение интервью','Координация отбора с управляющими','Ведение базы кандидатов в ATS'],reqs:['Опыт рекрутинга от 1 года','Навыки структурированного интервью','Знание активного поиска (hh.kz, LinkedIn)'],komps:['Интервьюирование','Активный поиск','Работа с ATS'],kpis:['Time-to-hire ≤22 дня','Retention 90 дней ≥85%']},
+  {id:6,dept:'Кухня',t:'Шеф-повар',v:'v3.0',upd:'05.03.2025',desc:'Руководство кухней ресторана Ocean Basket: разработка меню, управление командой, контроль качества.',duties:['Разработка и обновление меню','Управление командой кухни','Контроль food cost','Соблюдение стандартов HACCP','Обучение и наставничество поваров'],reqs:['Опыт шеф-поваром от 3 лет','Специализация на морепродуктах обязательно','Знание HACCP'],komps:['Мастерство морепродуктов','Управление командой','Food cost'],kpis:['Food Cost ≤28%','Оценка блюд ≥4.7/5']},
+  {id:7,dept:'Кухня',t:'Су-шеф',v:'v2.1',upd:'05.03.2025',desc:'Правая рука шеф-повара: координация кухонных процессов, обучение поваров.',duties:['Организация работы кухни в смену','Контроль качества блюд','Обучение поваров','Замещение шеф-повара'],reqs:['Опыт су-шефом от 2 лет','Знание приготовления морепродуктов','Знание HACCP'],komps:['Кулинарное мастерство','Организация','HACCP'],kpis:['Нарушений HACCP — 0','Food waste <3%']},
+  {id:8,dept:'Кухня',t:'Повар горячего цеха',v:'v1.3',upd:'01.02.2025',desc:'Приготовление горячих блюд из морепродуктов по стандартным рецептурам Ocean Basket.',duties:['Приготовление блюд по рецептурам OB','Соблюдение технологических карт','Поддержание чистоты рабочего места'],reqs:['Опыт поваром от 2 лет','Знание приготовления рыбы и морепродуктов'],komps:['Техника приготовления рыбы','Скорость в линии','HACCP-базис'],kpis:['Соответствие выхода блюд ±5г','Скорость отдачи ≤12 мин']},
+  {id:9,dept:'Сервис',t:'Старший официант',v:'v2.0',upd:'10.03.2025',desc:'Обеспечение исключительного гостевого опыта в соответствии со стандартами Ocean Basket.',duties:['Обслуживание гостей по стандартам OB','Консультирование по меню','Наставничество новых официантов'],reqs:['Опыт официантом от 2 лет','Знание стандартов обслуживания'],komps:['Гостевой сервис','Знание меню','Наставничество'],kpis:['NPS гостей ≥4.8','Жалобы <0.5%']},
+  {id:10,dept:'Сервис',t:'Хостес / Администратор зала',v:'v1.1',upd:'01.02.2025',desc:'Первое лицо ресторана: встреча гостей, управление посадкой и бронированиями.',duties:['Встреча и размещение гостей','Управление системой бронирований','Взаимодействие с официантами'],reqs:['Опыт работы с гостями от 1 года','Навыки работы с CRM'],komps:['Гостеприимство','Тайм-менеджмент','Коммуникации'],kpis:['Время ожидания <10 мин','NPS первого контакта ≥4.9']},
+  {id:11,dept:'Сервис',t:'Бренд Бар',v:'v1.0',upd:'15.04.2025',desc:'Разработка и управление барным концептом Ocean Basket в Казахстане.',duties:['Разработка барного меню и коктейлей','Обучение барменов стандартам','Управление закупками бара'],reqs:['Опыт бар-менеджером от 3 лет','Знание миксологии','Опыт разработки барного меню'],komps:['Миксология','Управление командой','Beverage cost'],kpis:['Beverage cost ≤22%','NPS барного меню ≥4.5']},
+  {id:12,dept:'Поддержка',t:'Специалист по закупкам',v:'v1.2',upd:'20.02.2025',desc:'Обеспечение ресторанов бесперебойными поставками морепродуктов по оптимальным ценам.',duties:['Поиск и квалификация поставщиков','Проведение тендеров и переговоров','Контроль качества поставляемой продукции'],reqs:['Опыт в закупках от 2 лет','Навыки переговоров'],komps:['Переговоры','Управление поставщиками','Логистика'],kpis:['Экономия бюджета ≥5% г/г','Отсутствие стопов']}
+];
+let jdCustom=[],jdF='all',jdQ='';
+function filterJD(d,btn){jdF=d;document.querySelectorAll('.jd-cats .fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderJD();}
+document.getElementById('jdSearch').addEventListener('input',function(){jdQ=this.value;renderJD();});
+function renderJD(){
+  const all=[...jdBase,...jdCustom];
+  const list=all.filter(j=>(jdF==='all'||j.dept===jdF)&&(!jdQ||j.t.toLowerCase().includes(jdQ.toLowerCase())));
+  document.getElementById('jdList').innerHTML=list.length?list.map(j=>`<div class="jdi" onclick="openJD(${j.id})"><div class="jdiico">${JICO[j.dept]||'📄'}</div><div><div class="jdit">${j.t}</div><div class="jdim">${j.dept} · Обновлено ${j.upd}</div></div><span class="jdiv">${j.v}</span></div>`).join(''):`<div style="padding:24px;text-align:center;color:var(--muted)">Ничего не найдено</div>`;
+}
+function openJD(id){
+  const j=[...jdBase,...jdCustom].find(x=>x.id===id);if(!j)return;
+  document.getElementById('jdDContent').innerHTML=`<div class="jdcat">${j.dept} · ${j.v} · ${j.upd}</div><div class="jdtitle">${j.t}</div><div class="jdmeta">Ocean Basket Казахстан — Должностная инструкция</div><div class="jdacts"><button class="jdab" onclick="dlJD(${j.id})">⬇ Скачать</button><button class="jdab" onclick="printJD(${j.id})">🖨 Печать</button></div><div class="xsec"><div class="xsect">Описание роли</div><p>${j.desc}</p></div><div class="xsec"><div class="xsect">Ключевые обязанности</div><div class="xlis">${j.duties.map(d=>`<div class="xli">${d}</div>`).join('')}</div></div><div class="xsec"><div class="xsect">Требования</div><div class="xlis">${j.reqs.map(r=>`<div class="xli">${r}</div>`).join('')}</div></div><div class="xsec"><div class="xsect">Компетенции</div><div class="xkoms">${j.komps.map(k=>`<div class="xkom">✓ ${k}</div>`).join('')}</div></div><div class="xsec"><div class="xsect">KPI</div><div class="xkpis">${j.kpis.map(k=>`<div class="xkpi">${k}</div>`).join('')}</div></div>`;
+  document.getElementById('jdDetailOv').classList.add('on');document.body.style.overflow='hidden';
+}
+function dlJD(id){const j=[...jdBase,...jdCustom].find(x=>x.id===id);if(!j)return;const txt=`ДОЛЖНОСТНАЯ ИНСТРУКЦИЯ\nOcean Basket Казахстан | ${j.v} | ${j.upd}\n\nДОЛЖНОСТЬ: ${j.t}\nОТДЕЛ: ${j.dept}\n\n--- ОПИСАНИЕ ---\n${j.desc}\n\n--- ОБЯЗАННОСТИ ---\n${j.duties.map((d,i)=>`${i+1}. ${d}`).join('\n')}\n\n--- ТРЕБОВАНИЯ ---\n${j.reqs.map((r,i)=>`${i+1}. ${r}`).join('\n')}\n\n--- КОМПЕТЕНЦИИ ---\n${j.komps.join(', ')}\n\n--- KPI ---\n${j.kpis.join('\n')}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=`OB_JD_${j.t.replace(/\s+/g,'_')}.txt`;a.click();}
+function printJD(id){const j=[...jdBase,...jdCustom].find(x=>x.id===id);if(!j)return;const w=window.open('','_blank');w.document.write(`<html><head><title>ДИ — ${j.t}</title><style>body{font-family:Arial,sans-serif;max-width:680px;margin:36px auto;color:#111;line-height:1.6}h1{font-size:18px;border-bottom:3px solid #F5C518;padding-bottom:7px}h2{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#888;margin-top:20px;margin-bottom:6px}ul{padding-left:18px}li{margin-bottom:4px}.meta{font-size:11px;color:#888;margin-bottom:16px}</style></head><body><h1>${j.t}</h1><div class="meta">${j.dept} · ${j.v} · ${j.upd}</div><h2>Описание роли</h2><p>${j.desc}</p><h2>Обязанности</h2><ul>${j.duties.map(d=>`<li>${d}</li>`).join('')}</ul><h2>Требования</h2><ul>${j.reqs.map(r=>`<li>${r}</li>`).join('')}</ul><h2>KPI</h2><ul>${j.kpis.map(k=>`<li>${k}</li>`).join('')}</ul></body></html>`);w.document.close();w.print();}
+function saveJD(){const t=document.getElementById('jd-t').value.trim(),d=document.getElementById('jd-d').value,desc=document.getElementById('jd-desc').value.trim();const duties=document.getElementById('jd-duties').value.split('\n').filter(s=>s.trim());const reqs=document.getElementById('jd-reqs').value.split('\n').filter(s=>s.trim());if(!t||!desc){alert('Заполните название и описание роли');return;}const now=new Date(),upd=`${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;jdCustom.push({id:1000+jdCustom.length,dept:d,t,v:'v1.0',upd,desc,duties:duties.length?duties:['Уточняется'],reqs:reqs.length?reqs:['Уточняется'],komps:['Уточняется'],kpis:['Уточняется']});cOv('addJDOv');['jd-t','jd-desc','jd-duties','jd-reqs'].forEach(id=>document.getElementById(id).value='');renderJD();}
+renderJD();
+</script>
+</body></html>
